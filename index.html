@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>박정현 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f4f7fb;
+  --bg2:#edf3fa;
+  --panel:rgba(255,255,255,.76);
+  --line:rgba(17,24,39,.08);
+  --text:#0d1522;
+  --muted:#607188;
+  --blue:#3498ff;
+  --blue2:#76c7ff;
+  --blue3:#0e5eff;
+  --shadow:0 24px 70px rgba(16,24,40,.09);
+  --radius:28px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(118,199,255,.28), transparent 22%),
+    radial-gradient(circle at 88% 4%, rgba(52,152,255,.18), transparent 24%),
+    linear-gradient(180deg,#f9fbff 0%, #f3f7fc 38%, #eef4fb 100%);
+  color:var(--text);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.46) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px);
+  background-size:34px 34px;
+  opacity:.38;
+  pointer-events:none;
+  z-index:-3;
+}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.container{width:min(1200px, calc(100% - 36px)); margin:0 auto}
+.progress{
+  position:fixed;top:0;left:0;height:4px;width:0%;z-index:9999;
+  background:linear-gradient(90deg,var(--blue),#ffffff,var(--blue3));
+  box-shadow:0 0 20px rgba(52,152,255,.45)
+}
+.cursor-glow{
+  position:fixed;left:0;top:0;width:240px;height:240px;border-radius:50%;
+  pointer-events:none;z-index:999;
+  background:radial-gradient(circle, rgba(118,199,255,.22) 0%, rgba(52,152,255,.12) 34%, rgba(255,255,255,.08) 52%, transparent 72%);
+  filter:blur(12px);mix-blend-mode:screen;opacity:.85;transform:translate(-50%,-50%);
+}
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(255,255,255,.62);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(17,24,39,.06)
+}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.brand-mark{
+  width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg, rgba(52,152,255,.18), rgba(255,255,255,.9));
+  border:1px solid rgba(17,24,39,.06);box-shadow:0 12px 28px rgba(17,24,39,.08)
+}
+.brand-mark::before{content:"P";font-weight:800;color:var(--blue3)}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:14px;color:#3e4a5f}
+.nav-links a{position:relative;opacity:.82;transition:.25s}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-8px;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--blue2));transform:scaleX(0);transform-origin:center;transition:.25s
+}
+.nav-links a:hover,.nav-links a.is-active{opacity:1}
+.nav-links a:hover::after,.nav-links a.is-active::after{transform:scaleX(1)}
+.nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 18px;
+  border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--blue3));
+  color:#fff;font-size:14px;font-weight:700;box-shadow:0 14px 30px rgba(52,152,255,.24)
+}
+.hero{
+  position:relative;min-height:175vh;padding-top:74px;
+}
+.hero-pin{
+  position:sticky;top:74px;height:calc(100vh - 74px);display:grid;place-items:center;overflow:hidden
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.46));
+  transform:scale(1.18);
+  filter:saturate(1.04) brightness(1.02)
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 30%, rgba(255,255,255,.14), transparent 34%), linear-gradient(180deg, rgba(255,255,255,.08), rgba(244,247,251,.78));
+}
+.hero-inner{
+  position:relative;z-index:2;text-align:center;width:min(1080px, calc(100% - 32px))
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;
+  background:rgba(255,255,255,.66);border:1px solid rgba(17,24,39,.06);backdrop-filter:blur(14px);
+  color:#3f5b77;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:var(--shadow)
+}
+.hero-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 0 12px rgba(52,152,255,.35)}
+.hero-title{
+  margin:26px 0 0;font-size:clamp(54px,8vw,118px);line-height:.9;letter-spacing:-.07em;font-weight:800;
+}
+.hero-title .line{
+  display:block;
+  background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+	margin-bottom: 1.2%;
+}
+.hero-copy{
+  max-width:760px;margin:26px auto 0;color:#5d7189;font-size:clamp(16px,2vw,20px);line-height:1.85
+}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 24px;border-radius:999px;
+  font-size:15px;font-weight:700;border:1px solid rgba(17,24,39,.08);transition:transform .2s ease, box-shadow .2s ease
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(17,24,39,.1)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue3));color:#fff}
+.btn.secondary{background:rgba(255,255,255,.78);color:#182230;backdrop-filter:blur(14px)}
+.hero-float{
+  position:absolute;border-radius:26px;background:rgba(255,255,255,.56);border:1px solid rgba(17,24,39,.06);backdrop-filter:blur(16px);
+  box-shadow:0 20px 60px rgba(17,24,39,.08)
+}
+.hero-float.left{left:7%;top:21%;width:250px;padding:20px}
+.hero-float.right{right:7%;bottom:17%;width:300px;padding:20px}
+.float-label{font-size:12px;color:#6b7d92;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.float-value{font-size:34px;font-weight:800;letter-spacing:-.05em}
+.float-desc{margin-top:8px;color:#697b90;font-size:14px;line-height:1.7}
+.section{position:relative;padding:150px 0}
+.section.alt{background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.08))}
+.section-head{text-align:center;margin-bottom:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#4c7297;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
+.eyebrow::before{content:"";width:42px;height:1px;background:linear-gradient(90deg,var(--blue),transparent)}
+.title{font-size:clamp(34px,4.2vw,64px);line-height:1.03;letter-spacing:-.05em}
+.copy{max-width:760px;margin:18px auto 0;color:var(--muted);font-size:18px;line-height:1.85}
+.panel{
+  position:relative;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden
+}
+.panel::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg, rgba(255,255,255,.22), transparent 30%);pointer-events:none}
+.story-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.story-card{padding:36px}
+.story-card h3{font-size:30px;letter-spacing:-.04em;margin-bottom:14px}
+.story-card p{color:var(--muted);font-size:16px;line-height:1.85}
+.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.story-item{padding:18px;border-radius:20px;background:rgba(255,255,255,.56);border:1px solid rgba(17,24,39,.06);color:#36485f;line-height:1.75;font-size:14px}
+.story-visual{min-height:620px;overflow:hidden}
+.story-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.showcase-track{position:relative;height:320vh}
+.showcase-sticky{position:sticky;top:74px;height:calc(100vh - 74px);display:flex;align-items:center;overflow:hidden}
+.showcase-stage{width:100%;position:relative}
+.showcase-card{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;min-height:72vh;
+  padding:34px;border-radius:34px;background:rgba(255,255,255,.64);border:1px solid rgba(17,24,39,.06);box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.showcase-copy h3{font-size:clamp(34px,4vw,62px);line-height:1.02;letter-spacing:-.05em;margin-bottom:16px}
+.showcase-copy p{font-size:18px;color:var(--muted);line-height:1.9}
+.showcase-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{padding:10px 13px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(17,24,39,.06);font-size:13px;color:#33506b}
+.showcase-media{position:relative;height:100%;min-height:480px;border-radius:28px;overflow:hidden;background:#fff;border:1px solid rgba(17,24,39,.06)}
+.showcase-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.22)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.project-card{overflow:hidden}
+.project-thumb{aspect-ratio:4/3;overflow:hidden}
+.project-thumb img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform .6s ease}
+.project-card:hover .project-thumb img{transform:scale(1.12)}
+.project-body{padding:24px}
+.project-type{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(52,152,255,.08);border:1px solid rgba(52,152,255,.12);color:#31608d;font-size:12px;font-weight:700;margin-bottom:16px}
+.project-body h3{font-size:24px;letter-spacing:-.04em;margin-bottom:10px}
+.project-body p{color:var(--muted);font-size:15px;line-height:1.8}
+.project-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.58);border:1px solid rgba(17,24,39,.06);font-size:13px;color:#425670}
+.skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.skill-card{padding:28px}
+.skill-icon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(52,152,255,.12), rgba(255,255,255,.9));border:1px solid rgba(17,24,39,.06);font-size:24px;margin-bottom:18px}
+.skill-card h3{font-size:22px;letter-spacing:-.03em;margin-bottom:12px}
+.skill-card p{color:var(--muted);font-size:15px;line-height:1.8}
+.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-auto-rows:240px;gap:20px}
+.gallery-item{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(17,24,39,.06)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);filter:brightness(1.03)}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:span 2}
+.gallery-label{position:absolute;left:18px;right:18px;bottom:18px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border:1px solid rgba(17,24,39,.06)}
+.gallery-label strong{display:block;font-size:18px;letter-spacing:-.03em;margin-bottom:6px}
+.gallery-label span{display:block;color:#617389;font-size:13px;line-height:1.6}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-card{padding:34px}
+.contact-card h3{font-size:30px;letter-spacing:-.04em;margin-bottom:14px}
+.contact-card p{color:var(--muted);line-height:1.85;font-size:16px}
+.contact-list{display:grid;gap:14px;margin-top:24px}
+.contact-item{padding:18px;border-radius:20px;background:rgba(255,255,255,.56);border:1px solid rgba(17,24,39,.06)}
+.contact-item strong{display:block;font-size:14px;margin-bottom:6px}
+.contact-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.contact-visual{min-height:100%;overflow:hidden}
+.contact-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+footer{padding:38px 0 48px;border-top:1px solid rgba(17,24,39,.06);background:rgba(255,255,255,.32)}
+.footer-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:22px}
+.footer-brand p,.footer-col a,.copyright{color:var(--muted);font-size:14px;line-height:1.8}
+.footer-col{display:grid;gap:8px}
+.footer-col strong{margin-bottom:10px;font-size:15px}
+.copyright{margin-top:14px}
+.reveal{opacity:0;transform:translateY(46px)}
+.reveal.on{opacity:1;transform:translateY(0);transition:opacity .9s ease, transform .9s ease}
+@media (max-width:1180px){
+  .story-wrap,.showcase-card,.contact-grid,.footer-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-item.wide{grid-column:span 2}
+}
+@media (max-width:980px){
+  .nav-links{display:none}
+  .hero-float{display:none}
+  .projects-grid,.skills-grid,.gallery-grid{grid-template-columns:1fr}
+  .gallery-item.wide,.gallery-item.tall{grid-column:auto;grid-row:auto}
+  .story-list{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .container{width:min(calc(100% - 24px), 1200px)}
+  .nav{height:68px}
+  .hero{padding-top:68px}
+  .hero-pin,.showcase-sticky{top:68px;height:calc(100vh - 68px)}
+  .section{padding:92px 0}
+  .showcase-card,.story-card,.skill-card,.contact-card{padding:22px}
+  .showcase-media{min-height:320px}
+  .btn{width:100%}
+  .hero-actions,.contact-cta{flex-direction:column}
+  .title{font-size:clamp(30px,10vw,46px)}
+  .copy{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<div class="cursor-glow"></div>
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark"></span>
+      <span>Portfolio</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#story">소개</a>
+      <a href="#showcase">작업물</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#skills">스킬</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <a href="#contact" class="nav-cta">이야기해요</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-pin">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <div class="hero-kicker">PJH Portfolio</div>
+        <h1 class="hero-title">
+          <span class="line hero-line-1">박정현</span>
+          <span class="line hero-line-2">포트폴리오</span>
+        </h1>
+        <p class="hero-copy">단순히 예쁜 화면이 아니라, 사용자 흐름과 전환까지 설계하는 웹을 만듭니다. <br>
+디자인과 개발을 모두 다루며, 실무에서 바로 쓰이는 결과물을 만드는 데 집중하고 있습니다.</p>
+        <div class="hero-actions">
+          <a href="#showcase" class="btn primary">대표 작업 보기</a>
+          <a href="#projects" class="btn secondary">전체 프로젝트 보기</a>
+        </div>
+      </div>
+      <div class="hero-float left">
+        <div class="float-label">Design Principle</div>
+        <div class="float-value">Clarity</div>
+        <div class="float-desc">사용자가 고민하지 않도록<br>직관적인 UI를 설계</div>
+      </div>
+      <div class="hero-float right">
+        <div class="float-label">Interaction</div>
+        <div class="float-value">Cinematic</div>
+        <div class="float-desc">단순한 인터랙션을 넘어서<br>실제 행동으로 이어지는 흐름</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">About This Portfolio</div>
+        <h2 class="title">심플함만 남기지 않고,<br>장면과 감정을 같이 설계했습니다.</h2>
+        <p class="copy">이번 포트폴리오는 너무 무겁지 않으면서도 값싸 보이지 않는 분위기를 목표로 만들었습니다. 블루 톤을 중심으로 깨끗한 화이트를 섞고, 스크롤 흐름에 따라 시선이 자연스럽게 다음 섹션으로 넘어가도록 설계했습니다.</p>
+      </div>
+
+      <div class="story-wrap">
+        <div class="panel story-card reveal">
+          <h3>첫 화면은 강하게, 이후는 부드럽게.</h3>
+          <p>애플 홈페이지처럼 스크롤을 내릴 때 텍스트의 크기와 밀도가 바뀌고, 이미지가 확대되었다가 안정적으로 정리되며, 각 섹션마다 새로운 장면에 들어온 것 같은 느낌을 주도록 구성했습니다. 실제 포트폴리오 제출용으로도 사용할 수 있게 정보 구조는 명확하게 유지했습니다.</p>
+          <div class="story-list">
+            <div class="story-item">밝은 분위기에서도 충분히 고급스럽게 느껴지는 블루 & 화이트 컬러 전략</div>
+            <div class="story-item">스크롤에 반응하는 타이포 모션과 이미지 스케일 전환</div>
+            <div class="story-item">마우스 글로우, 진행바, 장면 전환으로 완성도 높은 인터랙션</div>
+            <div class="story-item">프로젝트, 스킬, 연락 섹션까지 실제 포폴 구조에 맞춘 실전형 설계</div>
+          </div>
+        </div>
+        <div class="panel story-visual reveal">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80" alt="프리미엄한 작업 공간 이미지">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="showcase">
+    <div class="container section-head reveal">
+      <div class="eyebrow">Cinematic Showcase</div>
+      <h2 class="title">스크롤할 때마다<br>한 장면씩 바뀌는 대표 작업</h2>
+      <p class="copy">이 구간은 애플식 연출을 가장 강하게 살린 섹션입니다. 내려갈수록 텍스트가 전환되고, 이미지는 확대와 축소를 반복하며 자연스럽게 새로운 장면으로 이어집니다.</p>
+    </div>
+
+    <div class="container showcase-track">
+      <div class="showcase-sticky">
+        <div class="showcase-stage">
+          <div class="showcase-card" id="showcaseCard">
+            <div class="showcase-copy">
+              <h3 id="showcaseTitle">브랜드 감도를 살린<br>프리미엄 랜딩페이지</h3>
+              <p id="showcaseText">첫 장면에서는 고급스러운 여백과 이미지 집중형 구성을 통해 제품과 브랜드의 인상을 선명하게 전달합니다. 정보를 많이 보여주기보다, 무엇이 핵심인지 정확하게 느끼게 만드는 페이지입니다.</p>
+              <div class="showcase-tags" id="showcaseTags">
+                <span class="tag">Luxury Layout</span>
+                <span class="tag">Brand Story</span>
+                <span class="tag">Visual Focus</span>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img class="showcase-image active" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80" alt="대표 작업 이미지 1">
+              <img class="showcase-image" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80" alt="대표 작업 이미지 2">
+              <img class="showcase-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" alt="대표 작업 이미지 3">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Selected Projects</div>
+        <h2 class="title">보기 좋은 화면만이 아니라,<br>목적이 다른 작업들을 함께 담았습니다.</h2>
+        <p class="copy">한 가지 스타일만 보여주면 포트폴리오가 단조롭게 보일 수 있습니다. 그래서 브랜드형 랜딩, 인터랙티브 페이지, 실무형 웹 구조를 서로 다른 결로 보여주도록 구성했습니다.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="panel project-card reveal">
+          <div class="project-thumb"><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80" alt="프로젝트 썸네일 1"></div>
+          <div class="project-body">
+            <span class="project-type">Portfolio</span>
+            <h3>Blue Motion Portfolio</h3>
+            <p>밝은 블루 톤과 시네마틱 스크롤을 결합한 개인 포트폴리오. 구조적 완성도와 분위기 연출을 동시에 담은 메인 작업.</p>
+            <div class="project-meta">
+              <span class="meta">Responsive</span>
+              <span class="meta">GSAP Scroll</span>
+              <span class="meta">Premium UI</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel project-card reveal">
+          <div class="project-thumb"><img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80" alt="프로젝트 썸네일 2"></div>
+          <div class="project-body">
+            <span class="project-type">Landing Page</span>
+            <h3>Luxury Brand Landing</h3>
+            <p>제품 하나의 매력을 집중적으로 보여주는 브랜드형 랜딩페이지. 카피 흐름과 히어로 비주얼의 밀도를 정교하게 조율한 작업.</p>
+            <div class="project-meta">
+              <span class="meta">Branding</span>
+              <span class="meta">Visual Story</span>
+              <span class="meta">CTA Flow</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel project-card reveal">
+          <div class="project-thumb"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80" alt="프로젝트 썸네일 3"></div>
+          <div class="project-body">
+            <span class="project-type">Interactive Concept</span>
+            <h3>Next Interface Showcase</h3>
+            <p>패럴랙스, 확대 전환, 카드 틸트 같은 효과를 담아 사용자 경험을 더 입체적으로 만든 인터랙티브 콘셉트 페이지.</p>
+            <div class="project-meta">
+              <span class="meta">JavaScript</span>
+              <span class="meta">Motion UI</span>
+              <span class="meta">Experience</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Core Skills</div>
+        <h2 class="title">디자인 감도와 구현력 사이를<br>자연스럽게 연결합니다.</h2>
+        <p class="copy">색감과 레이아웃으로 시선을 끌고, HTML/CSS/JavaScript로 실제 동작하는 결과물까지 연결하는 흐름을 중요하게 생각합니다.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="panel skill-card reveal">
+          <div class="skill-icon">🎨</div>
+          <h3>UI Design</h3>
+          <p>깔끔한 인상과 고급스러운 디테일을 동시에 살리는 화면 설계. 여백과 타이포 비율을 중요하게 다룹니다.</p>
+        </article>
+        <article class="panel skill-card reveal">
+          <div class="skill-icon">🧩</div>
+          <h3>Layout Strategy</h3>
+          <p>정보를 나열하는 대신 흐름을 설계합니다. 사용자가 자연스럽게 다음 섹션으로 넘어가게 만드는 구조에 강합니다.</p>
+        </article>
+        <article class="panel skill-card reveal">
+          <div class="skill-icon">💻</div>
+          <h3>Front-end Build</h3>
+          <p>정적인 시안에서 끝나지 않고 실제 구현까지 연결합니다. 반응형과 인터랙션 구현을 함께 챙깁니다.</p>
+        </article>
+        <article class="panel skill-card reveal">
+          <div class="skill-icon">✨</div>
+          <h3>Motion Detail</h3>
+          <p>스크롤, 호버, 전환 모션을 적절하게 섞어 화면이 살아 있게 만듭니다. 과하지 않되 기억에 남게 설계합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Visual Tone</div>
+        <h2 class="title">밝은 분위기여도 충분히<br>명품처럼 보일 수 있습니다.</h2>
+        <p class="copy">깔끔한 화이트 베이스, 은은한 블루, 좋은 사진 밀도만 갖춰도 훨씬 비싸 보이는 화면을 만들 수 있습니다. 아래는 그 무드를 보여주는 비주얼 섹션입니다.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item tall reveal"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80" alt="고급스러운 작업 회의 이미지"><div class="gallery-label"><strong>Premium Meeting Flow</strong><span>정돈된 감도와 업무형 분위기를 동시에 보여주는 이미지.</span></div></div>
+        <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80" alt="밝은 인테리어 이미지"><div class="gallery-label"><strong>Clean Interior</strong><span>화이트와 라이트 블루 감성의 기준이 되는 톤.</span></div></div>
+        <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="세련된 오피스 이미지"><div class="gallery-label"><strong>Modern Workspace</strong><span>실무형 포트폴리오와 잘 어울리는 프리미엄 무드.</span></div></div>
+        <div class="gallery-item wide reveal"><img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1800&q=80" alt="넓은 사무 공간 이미지"><div class="gallery-label"><strong>Elegant Wide Composition</strong><span>큰 여백과 긴 레이아웃에 어울리는 확장감 있는 비주얼 구성.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Contact</div>
+        <h2 class="title">좋은 결과물은 결국,<br>좋은 연결에서 시작됩니다.</h2>
+        <p class="copy">이름, 이메일, 깃허브, 노션, 블로그 등 실제 사용하는 정보로 바꾸면 바로 실전용 연락 섹션으로 사용할 수 있습니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="panel contact-card reveal">
+          <h3>연락 정보</h3>
+          <p>아래 텍스트는 예시입니다. 네 정보로 바꾸고 버튼 링크까지 연결하면 실제 포트폴리오 사이트로 바로 활용할 수 있습니다.</p>
+          <div class="contact-list">
+            <div class="contact-item"><strong>Email</strong>yourname@email.com</div>
+            <div class="contact-item"><strong>GitHub</strong>github.com/yourname</div>
+            <div class="contact-item"><strong>Location</strong>Seoul, Korea</div>
+          </div>
+          <div class="contact-cta">
+            <a href="mailto:yourname@email.com" class="btn primary">메일 보내기</a>
+            <a href="#top" class="btn secondary">맨 위로 이동</a>
+          </div>
+        </div>
+        <div class="panel contact-visual reveal">
+          <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=1600&q=80" alt="고급스러운 디지털 작업 환경 이미지">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand" style="margin-bottom:12px"><span class="brand-mark"></span><span>Premium Portfolio</span></div>
+      <p>밝은 분위기와 고급스러운 인터랙션을 함께 담은 애플 스타일 포트폴리오 예시입니다. GSAP 기반 스크롤 연출과 확대·축소 전환, 텍스트 스케일 변화, 마우스 글로우를 적용했습니다.</p>
+      <div class="copyright">© 2026 Premium Portfolio. All Rights Reserved.</div>
+    </div>
+    <div class="footer-col">
+      <strong>Menu</strong>
+      <a href="#story">About</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#projects">Projects</a>
+    </div>
+    <div class="footer-col">
+      <strong>More</strong>
+      <a href="#skills">Skills</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const progress = document.querySelector('.progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const s = window.scrollY;
+  progress.style.width = (h > 0 ? s / h * 100 : 0) + '%';
+}, { passive: true });
+
+const glow = document.querySelector('.cursor-glow');
+let mx = window.innerWidth / 2, my = window.innerHeight / 2, cx = mx, cy = my;
+window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+function animateGlow(){
+  cx += (mx - cx) * 0.14;
+  cy += (my - cy) * 0.14;
+  glow.style.transform = `translate(${cx - 120}px, ${cy - 120}px)`;
+  requestAnimationFrame(animateGlow);
+}
+animateGlow();
+
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+navLinks.forEach(link => {
+  const section = document.querySelector(link.getAttribute('href'));
+  if(!section) return;
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'top center',
+    end: 'bottom center',
+    onToggle: self => link.classList.toggle('is-active', self.isActive)
+  });
+});
+
+gsap.utils.toArray('.reveal').forEach((el, i) => {
+  gsap.fromTo(el,
+    { y: 46, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1,
+      ease: 'power3.out',
+      delay: Math.min(i * 0.02, 0.18),
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 82%'
+      }
+    }
+  );
+});
+
+gsap.timeline({
+  scrollTrigger: {
+    trigger: '#hero',
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 1.2
+  }
+})
+.to('.hero-bg', { scale: 1.02, y: 80, ease: 'none' }, 0)
+.to('.hero-title', { scale: 1.18, y: -24, ease: 'none' }, 0)
+.to('.hero-copy', { opacity: .22, y: -20, ease: 'none' }, 0)
+.to('.hero-actions', { opacity: .08, y: -12, ease: 'none' }, 0)
+.to('.hero-float.left', { x: -60, y: -20, opacity: 0, ease: 'none' }, 0)
+.to('.hero-float.right', { x: 60, y: 20, opacity: 0, ease: 'none' }, 0)
+.to('.hero-overlay', { opacity: .88, ease: 'none' }, 0);
+
+const showcaseData = [
+  {
+    title: '브랜드 감도를 살린<br>프리미엄 랜딩페이지',
+    text: '첫 장면에서는 고급스러운 여백과 이미지 집중형 구성을 통해 제품과 브랜드의 인상을 선명하게 전달합니다. 정보를 많이 보여주기보다, 무엇이 핵심인지 정확하게 느끼게 만드는 페이지입니다.',
+    tags: ['Luxury Layout','Brand Story','Visual Focus']
+  },
+  {
+    title: '스크롤에 반응하는<br>인터랙티브 경험 설계',
+    text: '두 번째 장면에서는 움직임이 핵심입니다. 텍스트와 카드, 이미지가 스크롤에 맞춰 리듬감 있게 변하면서 사용자가 단순히 읽는 것이 아니라 경험하는 페이지가 됩니다.',
+    tags: ['Motion System','Transition Flow','Interactive UI']
+  },
+  {
+    title: '실무형 구조와 감도를 함께 담은<br>포트폴리오 아키텍처',
+    text: '마지막 장면에서는 화려함보다 정리된 결과물을 보여줍니다. 프로젝트 설명, 스킬, 연락 섹션까지 실무 포트폴리오에 필요한 구조를 깔끔하게 정리해 마무리합니다.',
+    tags: ['Portfolio Build','Responsive UX','Case Structure']
+  }
+];
+
+const showcaseImages = gsap.utils.toArray('.showcase-image');
+const showcaseTitle = document.getElementById('showcaseTitle');
+const showcaseText = document.getElementById('showcaseText');
+const showcaseTags = document.getElementById('showcaseTags');
+
+showcaseImages.forEach((img, idx) => {
+  gsap.set(img, { opacity: idx === 0 ? 1 : 0, scale: idx === 0 ? 1.02 : 1.22 });
+});
+
+function setShowcase(index){
+  const data = showcaseData[index];
+  showcaseTitle.innerHTML = data.title;
+  showcaseText.textContent = data.text;
+  showcaseTags.innerHTML = data.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+
+  showcaseImages.forEach((img, i) => {
+    gsap.to(img, {
+      opacity: i === index ? 1 : 0,
+      scale: i === index ? 1.02 : 1.22,
+      duration: 0.9,
+      ease: 'power3.out'
+    });
+  });
+
+  gsap.fromTo('#showcaseTitle, #showcaseText, #showcaseTags',
+    { y: 18, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+  );
+}
+
+ScrollTrigger.create({
+  trigger: '.showcase-track',
+  start: 'top top',
+  end: 'bottom bottom',
+  scrub: 1,
+  onUpdate: self => {
+    const p = self.progress;
+    let idx = 0;
+    if (p > 0.34 && p <= 0.68) idx = 1;
+    else if (p > 0.68) idx = 2;
+    if (setShowcase.current !== idx) {
+      setShowcase.current = idx;
+      setShowcase(idx);
+    }
+  }
+});
+
+ScrollTrigger.create({
+  trigger: '.showcase-track',
+  start: 'top top',
+  end: 'bottom bottom',
+  scrub: 1,
+  animation: gsap.timeline()
+    .fromTo('.showcase-card', { scale: .92, y: 40 }, { scale: 1, y: 0, ease: 'none' })
+    .to('.showcase-card', { scale: .96, y: -20, ease: 'none' })
+});
+
+gsap.utils.toArray('.story-visual img, .gallery-item img, .contact-visual img, .project-thumb img').forEach((img) => {
+  gsap.fromTo(img,
+    { scale: 1.14, y: 0 },
+    {
+      scale: 1.02,
+      y: -16,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: img.closest('.panel, .gallery-item, .project-card') || img,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 1.2
+      }
+    }
+  );
+});
+
+document.querySelectorAll('.btn, .nav-cta').forEach((el) => {
+  el.addEventListener('mousemove', (e) => {
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - (rect.left + rect.width / 2);
+    const y = e.clientY - (rect.top + rect.height / 2);
+    gsap.to(el, { x: x / 9, y: y / 9, duration: .28, ease: 'power2.out' });
+  });
+  el.addEventListener('mouseleave', () => {
+    gsap.to(el, { x: 0, y: 0, duration: .45, ease: 'elastic.out(1, .5)' });
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e){
+    const target = document.querySelector(this.getAttribute('href'));
+    if(!target) return;
+    e.preventDefault();
+    const header = document.querySelector('header');
+    const offset = header ? header.offsetHeight : 0;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset + 2, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
